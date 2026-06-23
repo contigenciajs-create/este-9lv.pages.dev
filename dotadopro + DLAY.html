@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>G1 - Saúde</title>
+  
+  <!-- Fontes -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,900&family=Roboto:wght@400;700;900&family=Big+Shoulders+Stencil+Display:wght@900&display=swap" rel="stylesheet">
+  
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '832870439669006');
+    fbq('track', 'PageView');
+    fbq('track', 'ViewContent');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=832870439669006&ev=PageView&noscript=1"/>
+  </noscript>
+
+  <style>
+    /* --- Reset & Base --- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Roboto', sans-serif; color: #111; background: #fff; overflow-x: hidden; }
+    a { text-decoration: none; }
+    
+    /* --- Utilitários --- */
+    .flex { display: flex; align-items: center; }
+    .flex-col { flex-direction: column; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .text-red { color: #c4170c; }
+    .bg-red { background: #c4170c; }
+    
+    /* --- Header --- */
+    header { height: 56px; width: 100%; position: fixed; top: 0; left: 0; z-index: 50; padding: 0 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    .logo { color: #fff; font-weight: 900; font-size: 30px; font-style: italic; letter-spacing: -1px; }
+    .header-title { position: absolute; inset: 0; pointer-events: none; color: #fff; font-weight: 700; font-size: 20px; }
+    
+    /* --- Container Principal --- */
+    main { max-width: 800px; margin: 0 auto; padding: 80px 16px 32px; }
+    
+    /* Headline */
+    h1 { text-align: center; font-size: 18px; line-height: 1.4; margin-bottom: 24px; font-weight: 700; }
+    @media(min-width: 768px) { h1 { font-size: 28px; } }
+    
+    /* --- Segredo Revelado --- */
+    .secret-section {
+      margin-top: 8px;
+      margin-bottom: 16px;
+      width: 100%;
+      display: block;
+      text-align: center;
+    }
+    .secret-section svg.stamp-svg {
+      overflow: visible;
+      max-width: 95vw;
+      width: 540px;
+      display: block;
+      margin: 0 auto;
+    }
+    
+    /* --- Vídeo --- */
+    .video-box { width: 100%; background: #000; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); margin-bottom: 16px; overflow: hidden; border-radius: 4px; }
+    .video-wrapper { padding-bottom: 56.25%; position: relative; height: 0; }
+    .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    
+    /* --- Aviso Áudio --- */
+    .audio-warn { font-weight: 600; font-size: 14px; margin-bottom: 32px; color: #000; gap: 8px; }
+    /* Animação Ondas */
+    .wv { animation: w 1s infinite; opacity: 0; transform-origin: left; }
+    .w2 { animation-delay: 0.3s; }
+    @keyframes w { 0% { opacity: 0; transform: scaleX(0.5); } 50% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(1); } }
+    
+    /* --- Botão CTA --- */
+    .cta-box { width: 100%; margin-bottom: 48px; }
+    .btn { 
+      background: #ff0000; color: #fff; border-radius: 8px; padding: 12px 20px; 
+      width: 100%; max-width: 550px; margin: 0 auto; 
+      box-shadow: 0 5px 0 #8f1109; gap: 16px; 
+      transition: transform 0.2s; 
+    }
+    .btn:hover { background: #d90000; transform: scale(1.02); }
+    
+    /* Animação PULSE (Visível) */
+    .pulse { animation: p 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    @keyframes p { 
+      0%, 100% { opacity: 1; } 
+      50% { opacity: 0.5; } 
+    }
+    
+    .btn-sim { font-family: 'Montserrat', sans-serif; font-style: italic; font-weight: 900; font-size: 48px; letter-spacing: -2px; line-height: 1; }
+    .btn-txt span { display: block; }
+    .bt1 { font-size: 14px; font-weight: 700; }
+    .bt2 { font-size: 20px; font-weight: 900; text-transform: uppercase; line-height: 1; }
+    @media(min-width: 768px) { .btn-sim { font-size: 64px; } .bt1 { font-size: 18px; } .bt2 { font-size: 26px; } }
+
+    /* --- Comentários --- */
+    .comm-sec { border-top: 1px solid #e5e7eb; padding-top: 24px; margin-bottom: 48px; width: 100%; }
+    .comm-head { font-size: 14px; color: #90949c; margin-bottom: 24px; }
+    .comm-item { gap: 12px; margin-bottom: 16px; align-items: flex-start; }
+    .c-img { width: 40px; height: 40px; border-radius: 50%; }
+    .c-bubble { background: #f2f3f5; border-radius: 18px; padding: 8px 12px; display: inline-block; }
+    .c-name { font-weight: 700; color: #365899; font-size: 13px; }
+    .c-txt { font-size: 13px; margin-top: 2px; line-height: 1.2; }
+    .c-act { font-size: 12px; color: #90949c; gap: 10px; margin-top: 4px; display: flex; align-items: center; }
+    .fb-like { background: #365899; border-radius: 50%; padding: 3px; display: flex; width: 16px; height: 16px; align-items: center; justify-content: center; }
+
+    /* --- Benefícios (Card Branco) --- */
+    .ben-card { 
+      background: #ffffff; 
+      border: 1px solid #e5e7eb; 
+      border-radius: 12px; 
+      padding: 32px 20px; 
+      width: 100%; 
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05); 
+    }
+    .ben-title { 
+      font-family: 'Montserrat', sans-serif; 
+      font-weight: 900; 
+      font-size: 24px; 
+      text-align: center; 
+      margin-bottom: 32px; 
+      color: #000;
+    }
+    .text-green { color: #00b300; }
+    
+    .ben-grid { 
+      display: grid; 
+      grid-template-columns: 1fr; /* Mobile: 1 coluna */
+      gap: 24px; 
+    }
+    @media(min-width: 768px) { 
+      .ben-grid { grid-template-columns: 1fr 1fr; gap: 40px; } 
+      .ben-card { padding: 40px; }
+    }
+    
+    .ben-item { display: flex; align-items: flex-start; gap: 16px; }
+    .icon-bg { 
+      background-color: #dcfce7; 
+      color: #16a34a; 
+      width: 48px; 
+      height: 48px; 
+      border-radius: 50%; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      flex-shrink: 0;
+    }
+    /* Deixando os títulos dos benefícios MAIS grossos no mobile */
+    .ben-h { 
+      font-weight: 900; /* Peso máximo */
+      font-size: 19px; /* Aumentei levemente para dar corpo */
+      margin-bottom: 4px; 
+      color: #111; 
+      line-height: 1.2; 
+    }
+    .ben-p { font-size: 14px; color: #4b5563; line-height: 1.4; }
+
+    /* --- Footer --- */
+    footer { border-top: 1px solid #e5e7eb; padding: 40px 16px; text-align: center; font-size: 12px; color: #6b7280; }
+    .ft-content { max-width: 896px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .ft-links { font-weight: 600; display: flex; gap: 16px; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="bg-red flex justify-between">
+    <div class="flex" style="gap:12px">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 12h16M4 6h16M4 18h16"/></svg>
+      <span class="logo">G1</span>
+    </div>
+    <div class="header-title flex justify-center">SAÚDE</div>
+    <div>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35"/></svg>
+    </div>
+  </header>
+
+  <main>
+    <!-- Headline -->
+    <h1>
+      <span class="text-red">SAIBA HOJE COMO</span> retardar a EJACULAÇÃO PRECOCE e CONSEGUIR +8cm A MAIS NATURALMENTE <span class="text-red">faça durante 5 minutos do seu dia e consiga resultados satisfatórios!</span>
+    </h1>
+
+    <!-- Segredo Revelado: SVG centralizado -->
+    <div class="secret-section">
+      <!--
+        Largura do conteúdo:
+        - Linha 1: cadeado(52px) + gap(6px) + "SEGREDO"(~490px) = ~548px
+        - Linha 2: "REVELADO!"(~548px)
+        viewBox total = 600, margem = (600-548)/2 = 26px
+        Grupo começa em x=26
+      -->
+      <svg class="stamp-svg" viewBox="0 0 600 200"
+           xmlns="http://www.w3.org/2000/svg"
+           style="font-family:'Big Shoulders Stencil Display',sans-serif; display:block; margin:0 auto;">
+        <!--
+          Estratégia: text-anchor="middle" com x=300 (centro do viewBox=600).
+          Linha 1: "SEGREDO" centrado em x=300, mas precisa abrir espaço para o cadeado (52px) à esquerda.
+          Então o bloco [cadeado + SEGREDO] tem largura total ≈ 52+6+490 = 548px.
+          Centro do bloco = 548/2 = 274. Para centrar no viewBox: offset = 300 - 274 = 26.
+          Cadeado começa em x=26. SEGREDO começa em x=26+58=84, text-anchor=start.
+          Linha 2: "REVELADO!" text-anchor=middle x=300 (sem cadeado, já é simétrico).
+        -->
+        <g transform="rotate(-3, 300, 100)">
+          <!-- LINHA 1: cadeado + SEGREDO — bloco centrado no viewBox -->
+          <!-- LINHA 1: bloco centralizado (cadeado + SEGREDO) -->
+          <g transform="translate(0,0)">
+            <text x="330" y="88"
+                  font-size="88" font-weight="900" letter-spacing="3"
+                  text-anchor="middle" fill="#111">SEGREDO</text>
+
+            <!-- CADEADO próximo ao texto, mantendo o conjunto centralizado -->
+            <rect x="105" y="36" width="50" height="38" rx="5" fill="#dd0000"/>
+            <circle cx="130" cy="51" r="6" fill="#fff" opacity="0.9"/>
+            <rect x="127" y="51" width="6" height="10" rx="2" fill="#fff" opacity="0.9"/>
+            <path d="M113 36 V20 Q113 4 130 4 Q147 4 147 20 V28"
+                  stroke="#dd0000" stroke-width="9" stroke-linecap="round" fill="none"/>
+          </g>
+
+          <!-- LINHA 2: REVELADO! centralizado -->
+          <text x="300" y="182"
+                font-size="88" font-weight="900" letter-spacing="3"
+                text-anchor="middle" fill="#111">REVELADO!</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Video 1 -->
+    <div class="video-box">
+      <div class="video-wrapper">
+        <iframe src="https://player.vimeo.com/video/677730325?h=c6db007fe5&title=0&byline=0&portrait=0" frameBorder="0" allow="autoplay; fullscreen" allowFullScreen></iframe>
+      </div>
+    </div>
+
+    <!-- Aviso Som -->
+    <div class="flex justify-center audio-warn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#365899" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 6 9H2v6h4l5 4V5z"/>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" class="wv"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" class="wv w2"/>
+      </svg>
+      <span>Por favor, verifique se o seu som está ligado!</span>
+    </div>
+
+    <!-- CTA 1 -->
+    <div class="cta-box" id="delayed-cta" style="display:none">
+      <a href="https://lastlink.com/p/CD0DFAF51/checkout-payment/" 
+         onclick="fbq('track','InitiateCheckout',{value:67.00,currency:'BRL'})" 
+         target="_blank" 
+         class="btn pulse flex justify-center">
+        <div class="btn-sim">SIM!</div>
+        <div class="btn-txt">
+          <span class="bt1">Eu QUERO ter um PÊNIS</span>
+          <span class="bt2">GRANDE E GROSSO</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Comentários -->
+    <div id="delayed-comments" class="comm-sec" style="display:none">
+      <div class="flex justify-between comm-head">
+         <span style="font-weight:700;color:#1d2129;font-size:16px">comentários:</span>
+         <div class="flex" style="gap:4px">Classificar por: <span style="font-weight:700;color:#000">Principais</span></div>
+      </div>
+      <div id="comments-list"></div>
+      <div style="margin-top:24px;background:#f5f5f5;padding:16px;font-weight:700;color:#65676b;font-size:14px">
+        Esse post não recebeu mais comentários.
+      </div>
+    </div>
+
+    <!-- Video 2 -->
+    <div id="delayed-video2" class="video-box" style="margin-bottom:48px;padding:4px;display:none">
+      <div class="video-wrapper">
+        <iframe src="https://player.vimeo.com/video/867668733?h=d9573887c2&title=0&byline=0&portrait=0" frameBorder="0" allow="autoplay; fullscreen" allowFullScreen></iframe>
+      </div>
+    </div>
+
+    <!-- Benefícios -->
+    <div id="delayed-benefits" class="ben-card" style="display:none">
+      <h2 class="ben-title">
+        O QUE VOCÊ VAI <span class="text-green">CONQUISTAR</span>
+      </h2>
+      <div class="ben-grid" id="benefits-list"></div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="ft-content">
+      <p>Este site não é afiliado ao Facebook. Depois que você sair do Facebook, a responsabilidade não é deles e sim do nosso site. Fazemos todos os esforços para indicar nossas dicas para te ajudar evoluir naturalmente e mostrar todas as provas dos nossos usuários.</p>
+      <div class="ft-links">
+        <span>Termos de Uso</span>
+        <span>|</span>
+        <span>Políticas de Privacidade</span>
+      </div>
+      <p style="color:#9ca3af">© <span id="yr"></span> Dotado Profissional. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('yr').innerText = new Date().getFullYear();
+
+    // Comentários Data
+    const cData = [
+      {n:"Carlos Santana",i:"men/32.jpg",t:"HÁ 5 HORAS",l:34,x:"Depois que descobri esse método minha namorada nunca mais deu desculpa que estava com dor de cabeça ou cansada, e meu pau cresceu +5cm, fez total diferença."},
+      {n:"Rubens Souza",i:"men/46.jpg",t:"HÁ 2 HORAS",l:12,x:"Meu tempo de duração na cama era de 4min e agora já estou chegando nos 25min, a minha mulher acha que eu estou tomando algum tipo de remédio kkkkkk mal ela sabe meu segredo."},
+      {n:"Mayara Almeida",i:"women/11.jpg",t:"HÁ 1 DIA",l:44,x:"Obrigada por comentar Rubens, eu vi na internet e fiquei meio desconfiada mas depois que você falou, e lendo os comentários aqui, vi que o negócio funciona mesmo, vou comprar para o meu marido hoje"},
+      {n:"Luana Soares",i:"women/57.jpg",t:"HÁ 1 DIA",l:4,x:"Comprei para o meu marido e o produto é ÓTIMO! ele já ganhou 3cm em 2 semanas"},
+      {n:"Gabriela Oliveira",i:"women/22.jpg",t:"HÁ 3 DIAS",l:19,x:"Homem que é homem tem que saber satisfazer a mulher na cama, ainda bem que criaram esse método pra ajudar eles!"}
+    ];
+
+    // Benefícios Data (Icones Atualizados)
+    const bData = [
+      {t:"Confiança Inabalável", d:"Recupere sua autoestima e sinta-se seguro em qualquer situação.", i:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>'},
+      {t:"Resultados Comprovados", d:"Método testado e aprovado por milhares de homens.", i:'<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>'},
+      {t:"Tratamento Natural", d:"Sem pílulas mágicas ou procedimentos perigosos.", i:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>'},
+      {t:"Sigilo Absoluto", d:"Sua privacidade é nossa prioridade número um.", i:'<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'}
+    ];
+
+    document.getElementById('benefits-list').innerHTML = bData.map(b => `
+      <div class="ben-item">
+        <div class="icon-bg">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${b.i}</svg>
+        </div>
+        <div>
+          <h3 class="ben-h">${b.t}</h3>
+          <p class="ben-p">${b.d}</p>
+        </div>
+      </div>`).join('');
+
+    // Reveal delayed elements after 30 seconds
+    setTimeout(function() {
+      document.getElementById('comments-list').innerHTML = cData.map(c => `
+        <div class="flex comm-item">
+          <img src="https://randomuser.me/api/portraits/${c.i}" class="c-img">
+          <div style="flex:1">
+            <div class="c-bubble">
+              <div class="c-name">${c.n}</div>
+              <div class="c-txt">${c.x}</div>
+            </div>
+            <div class="c-act">
+              <span style="color:#365899;font-weight:600">Curtir</span>
+              <span style="color:#365899;font-weight:600">Responder</span>
+              <span>${c.t}</span>
+              <div style="margin-left:auto;display:flex;align-items:center;gap:4px">
+                <div class="fb-like">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="#fff"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+                </div>
+                <span>${c.l}</span>
+              </div>
+            </div>
+          </div>
+        </div>`).join('');
+
+      ['delayed-cta', 'delayed-comments', 'delayed-video2', 'delayed-benefits'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.style.display = '';
+      });
+    }, 30000);
+  </script>
+</body>
+</html>
